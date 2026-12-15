@@ -1175,14 +1175,15 @@ void UpdateUser()
 	cout << "Please Enter User Name :";
 	getline(cin >> ws, username);
 
+	if (username == "Admin" && (CurrentUser.UserName!="Admin"))
+	{
+		cout << "\nYou Can`t Modified Admin\n";
+		ManageMenuBack();
+	}
+
+
 	for (stUser& U : vUsers)
 	{
-		if (username == "Admin")
-		{
-			cout << "\nYou Can`t Modified Admin\n";
-			ManageMenuBack();
-		}
-
 		if (U.UserName == username)
 		{
 			userfound = true;
